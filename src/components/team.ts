@@ -104,6 +104,24 @@ export const TEAM: Member[] = [
       { label: 'Instagram', href: 'https://www.instagram.com/' },
     ],
   },
+  {
+    // TODO(content): role, title, bio, experience, focus, socials and a cut-out photo on the shared 1587 × 2245
+    // canvas. Nothing is known yet beyond his name, so they are left empty (the profile hides empty rows) and his
+    // illustrated avatar stands in for the photo, placed so his head lines up with the others'.
+    name: 'Štěpán',
+    role: '',
+    title: '',
+    handle: 'nepik',
+    src: `${import.meta.env.BASE_URL}Nepik_avatar.png`,
+    avatar: `${import.meta.env.BASE_URL}Nepik_avatar.png`,
+    centre: 0.49,
+    baseline: 1,
+    scale: 0.36,
+    bio: '',
+    experience: [],
+    focus: [],
+    socials: [],
+  },
 ]
 
 // Canvas height against the card's width: the head clears the name above it, and the shoulders run edge to edge

@@ -1,15 +1,21 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { useEffect, useRef } from 'react'
-import { EMAIL, SOCIALS } from './contact'
+import { BRAND, EMAIL, LEGAL_NAME, SOCIALS } from './contact'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-// Same targets as the navbar's links (About → the team, as there). On phones this menu is the only navigation.
+// Same targets as the navbar's links. On phones this menu is the only navigation.
 const LINKS = [
   { label: 'Work', href: '#work' },
   { label: 'Capabilities', href: '#capabilities' },
-  { label: 'About', href: '#team' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
+]
+
+// The studio's projects, each on its section of the page.
+const PROJECTS = [
+  { label: 'Square Share', href: '#squareshare' },
+  { label: 'RootFlow', href: '#work' },
 ]
 
 type MenuToggleProps = {
@@ -135,7 +141,7 @@ export function NavigationOverlay({ onClose }: NavigationOverlayProps) {
           variants={tileVariants}
           className={`${TILE} flex items-center px-6 py-5 text-xs uppercase tracking-spaced text-paper/50 md:col-span-6 md:px-16 md:py-8`}
         >
-          Root Labs — Index
+          {BRAND} — Index
         </motion.div>
 
         {LINKS.map((link, i) => (
@@ -174,8 +180,33 @@ export function NavigationOverlay({ onClose }: NavigationOverlayProps) {
           variants={tileVariants}
           className={`${TILE} flex flex-col gap-3 p-6 md:col-span-2 md:px-10 md:py-8`}
         >
-          <span className="text-xs uppercase tracking-spaced text-paper/40">Social</span>
+          <span className="text-xs uppercase tracking-spaced text-paper/40">Projects</span>
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {PROJECTS.map((project) => (
+              <li key={project.label}>
+                <a
+                  href={project.href}
+                  onClick={onClose}
+                  className="hit-area text-paper/70 transition-colors hover:text-paper"
+                >
+                  {project.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.div
+          variants={tileVariants}
+          className={`${TILE} flex flex-col gap-3 p-6 md:col-span-2 md:px-10 md:py-8`}
+        >
+          <span className="text-xs uppercase tracking-spaced text-paper/40">Contact</span>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            <li>
+              <a href={`mailto:${EMAIL}`} className="hit-area text-paper/70 transition-colors hover:text-paper">
+                {EMAIL}
+              </a>
+            </li>
             {SOCIALS.map((social) => (
               <li key={social.label}>
                 <a
@@ -193,22 +224,9 @@ export function NavigationOverlay({ onClose }: NavigationOverlayProps) {
 
         <motion.div
           variants={tileVariants}
-          className={`${TILE} flex flex-col gap-3 p-6 md:col-span-2 md:px-10 md:py-8`}
-        >
-          <span className="text-xs uppercase tracking-spaced text-paper/40">Contact</span>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="hit-area w-fit text-sm text-paper/70 transition-colors hover:text-paper"
-          >
-            {EMAIL}
-          </a>
-        </motion.div>
-
-        <motion.div
-          variants={tileVariants}
           className={`${TILE} flex flex-col justify-between gap-3 p-6 text-xs uppercase tracking-spaced-sm text-paper/40 md:col-span-2 md:px-10 md:py-8`}
         >
-          <span>© {new Date().getFullYear()} Root Labs Studio</span>
+          <span>© {new Date().getFullYear()} {LEGAL_NAME}</span>
           <span>All rights reserved</span>
         </motion.div>
       </div>

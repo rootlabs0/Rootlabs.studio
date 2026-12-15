@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion, type Transitio
 import { ArrowUpRight, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { EMAIL } from './contact'
+import { BRAND, EMAIL } from './contact'
 import { ProfileCard } from './ProfileCard'
 import { photoPlacement, type Member } from './team'
 
@@ -138,7 +138,7 @@ export function TeamProfiles({ team, initialIndex, onClose }: TeamProfilesProps)
           exit={{ opacity: 0, transition: CONTENT_EXIT }}
           transition={{ duration: 0.3 }}
         >
-          <span className={LABEL}>Root Labs — Team</span>
+          <span className={LABEL}>{BRAND} — Team</span>
           <button
             ref={closeRef}
             type="button"
@@ -225,7 +225,7 @@ export function TeamProfiles({ team, initialIndex, onClose }: TeamProfilesProps)
             >
               <p aria-live="polite" className="text-center tabular-nums">
                 <span className="sr-only">
-                  {member.name}, {member.role}.{' '}
+                  {member.role ? `${member.name}, ${member.role}.` : `${member.name}.`}{' '}
                 </span>
                 <span className="text-paper">{pad(active + 1)}</span> / {pad(count)}
               </p>
@@ -263,50 +263,61 @@ function ProfileDetails({ member, reduceMotion }: { member: Member; reduceMotion
       animate="visible"
       exit="exit"
     >
-      <motion.span
-        variants={line}
-        className="inline-block rounded-full border border-paper px-3 py-0.5 text-xs font-medium uppercase tracking-spaced-sm"
-      >
-        {member.role}
-      </motion.span>
+      {/* Rows with nothing in them yet (a member whose details aren't known) are left out rather than shown empty. */}
+      {member.role && (
+        <motion.span
+          variants={line}
+          className="mb-4 inline-block rounded-full border border-paper px-3 py-0.5 text-xs font-medium uppercase tracking-spaced-sm"
+        >
+          {member.role}
+        </motion.span>
+      )}
       <motion.h2
         variants={line}
-        className="mt-4 text-[clamp(2.75rem,5.5vw,5.5rem)] font-semibold leading-[0.95] tracking-tight"
+        className="text-[clamp(2.75rem,5.5vw,5.5rem)] font-semibold leading-[0.95] tracking-tight"
       >
         {member.name}
       </motion.h2>
-      <motion.p variants={line} className="mt-3 text-base text-paper/55 md:text-lg">
-        {member.title}
-      </motion.p>
-      <motion.p variants={line} className="mt-6 text-[15px] leading-relaxed text-paper/80 md:text-base">
-        {member.bio}
-      </motion.p>
+      {member.title && (
+        <motion.p variants={line} className="mt-3 text-base text-paper/55 md:text-lg">
+          {member.title}
+        </motion.p>
+      )}
+      {member.bio && (
+        <motion.p variants={line} className="mt-6 text-[15px] leading-relaxed text-paper/80 md:text-base">
+          {member.bio}
+        </motion.p>
+      )}
 
-      <motion.section variants={line} className="mt-8 border-t border-line pt-6">
-        <h3 className={LABEL}>Experience</h3>
-        <ol className="mt-4 space-y-3">
-          {member.experience.map((item) => (
-            <li key={`${item.period}-${item.role}`} className="grid grid-cols-[5.5rem_1fr] gap-4 text-sm">
-              <span className="tabular-nums text-paper/45">{item.period}</span>
-              <span>
-                <span className="text-paper">{item.role}</span>
-                <span className="text-paper/50"> · {item.org}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </motion.section>
+      {member.experience.length > 0 && (
+        <motion.section variants={line} className="mt-8 border-t border-line pt-6">
+          <h3 className={LABEL}>Experience</h3>
+          <ol className="mt-4 space-y-3">
+            {member.experience.map((item) => (
+              <li key={`${item.period}-${item.role}`} className="grid grid-cols-[5.5rem_1fr] gap-4 text-sm">
+                <span className="tabular-nums text-paper/45">{item.period}</span>
+                <span>
+                  <span className="text-paper">{item.role}</span>
+                  <span className="text-paper/50"> · {item.org}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </motion.section>
+      )}
 
-      <motion.section variants={line} className="mt-6 border-t border-line pt-6">
-        <h3 className={LABEL}>Focus</h3>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {member.focus.map((area) => (
-            <li key={area} className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-paper/75">
-              {area}
-            </li>
-          ))}
-        </ul>
-      </motion.section>
+      {member.focus.length > 0 && (
+        <motion.section variants={line} className="mt-6 border-t border-line pt-6">
+          <h3 className={LABEL}>Focus</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {member.focus.map((area) => (
+              <li key={area} className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-paper/75">
+                {area}
+              </li>
+            ))}
+          </ul>
+        </motion.section>
+      )}
 
       <motion.div variants={line} className="mt-8 flex flex-wrap items-center gap-3">
         <a
