@@ -14,6 +14,7 @@ import { ScrollProgression } from './components/ScrollProgression'
 import { SmoothScroll } from './components/SmoothScroll'
 import { TeamSection } from './components/TeamSection'
 import { TechText } from './components/TechText'
+import { TestimonialsSection } from './components/TestimonialsSection'
 import { VoxelSea, type ReflectedLine } from './components/VoxelSea'
 
 // TechText draws to canvas, so it needs literal colours (mirrors --color-paper / --color-signal in index.css).
@@ -32,7 +33,6 @@ const heroLineEntrance = (delay: number) =>
 const HERO_LINES = ['We build', 'what grows.'] as const
 const HERO_LEAD = 'Design, engineering and motion, rooted in craft.'
 const HERO_BADGE = { label: 'Meet RootFlow, our systems studio', href: '#work' }
-const HERO_CAPTION = 'Scroll to see how we work'
 
 const heroFadeIn = (delay: number) =>
   ({
@@ -62,7 +62,7 @@ function Hero() {
   return (
     // svh, not dvh: a fixed height that doesn't change as a phone's toolbar collapses mid-scroll, so the page below
     // never jumps and the sea never has to re-lay itself out.
-    <section ref={sectionRef} className="bg-hero-sky relative h-svh overflow-hidden">
+    <section ref={sectionRef} id="top" className="bg-hero-sky relative h-svh overflow-hidden">
       <VoxelSea lines={reflectedLines} exit={heroScroll} className="absolute inset-0" />
 
       {/* One column from the top edge down to the headline's baseline line (56% / 54.5% up from the bottom). The
@@ -99,12 +99,6 @@ function Hero() {
           </motion.span>
         </h1>
       </div>
-
-      <p className="absolute bottom-6 left-6 z-10 text-sm text-paper/55 md:bottom-7 md:left-10 md:text-[15px]">
-        <motion.span className="block" {...heroFadeIn(0.6)}>
-          {HERO_CAPTION}
-        </motion.span>
-      </p>
     </section>
   )
 }
@@ -130,6 +124,8 @@ function App() {
         <AboutSection />
 
         <TeamSection />
+
+        <TestimonialsSection />
 
         <FeaturesSection />
 

@@ -1,8 +1,9 @@
 import { MenuToggle } from './NavigationOverlay'
+import { RootLabsLogo } from './RootLabsLogo'
 
 const LINKS = [
   { label: 'Work', href: '#work' },
-  { label: 'About', href: '#team' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -19,6 +20,17 @@ export function Navbar({ menuOpen, onMenuToggle }: NavbarProps) {
       <div aria-hidden className="absolute inset-0 bg-ink/50 backdrop-blur-md" />
 
       <div className="relative flex items-center justify-center px-6 py-5 md:px-12 md:py-6">
+        {/* Brand mark, pinned left so the links and toggle stay centred. Back to the top of the page. */}
+        <a
+          href="#top"
+          aria-label="Root Labs, back to top"
+          tabIndex={menuOpen ? -1 : undefined}
+          className={`hit-area absolute left-6 flex items-center gap-2.5 text-paper transition-opacity duration-300 md:left-12 ${menuOpen ? 'pointer-events-none opacity-0' : ''}`}
+        >
+          <RootLabsLogo className="size-5" />
+          <span className="hidden text-xs font-medium uppercase tracking-spaced sm:inline">Root Labs</span>
+        </a>
+
         <div className="flex items-center gap-6 md:gap-10">
           <nav
             aria-label="Sections"

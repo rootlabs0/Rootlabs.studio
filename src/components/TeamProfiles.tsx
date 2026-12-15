@@ -297,16 +297,18 @@ function ProfileDetails({ member, reduceMotion }: { member: Member; reduceMotion
         </ol>
       </motion.section>
 
-      <motion.section variants={line} className="mt-6 border-t border-line pt-6">
-        <h3 className={LABEL}>Focus</h3>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {member.focus.map((area) => (
-            <li key={area} className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-paper/75">
-              {area}
-            </li>
-          ))}
-        </ul>
-      </motion.section>
+      {member.focus.length > 0 && (
+        <motion.section variants={line} className="mt-6 border-t border-line pt-6">
+          <h3 className={LABEL}>Focus</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {member.focus.map((area) => (
+              <li key={area} className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-paper/75">
+                {area}
+              </li>
+            ))}
+          </ul>
+        </motion.section>
+      )}
 
       <motion.div variants={line} className="mt-8 flex flex-wrap items-center gap-3">
         <a

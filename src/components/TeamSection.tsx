@@ -10,10 +10,10 @@ import { TeamProfiles } from './TeamProfiles'
 // bar with handle, status and a contact link. Clicking a card opens the team's profiles (TeamProfiles) on that
 // member.
 //
-// Layout: heading and cards share a 77vw column on desktop (88vw on phones and tablets), centred. Three equal
-// columns, so the middle card sits on the grid line. Cards fill their column, capped at 56% of the viewport height
-// so heading + cards stay inside one screen. Phones held upright have no room for three across (the cards shrank
-// to ~110px, names over faces, 21px buttons), so there the cards stack, one comfortable card per row.
+// Layout: heading and cards share a 77vw column on desktop (88vw on phones and tablets), centred. Four equal
+// columns, so the grid line runs between the middle two. Cards fill their column, capped at 56% of the viewport
+// height so heading + cards stay inside one screen. Tablets take two across; phones held upright have no room for
+// more than one (the cards shrank to ~110px, names over faces, 21px buttons), so there they stack.
 
 const CONTACT_HREF = `mailto:${EMAIL}`
 
@@ -39,7 +39,7 @@ export function TeamSection() {
           </h2>
         </div>
 
-        <ul className="mt-[4vh] grid grid-cols-1 gap-y-8 sm:grid-cols-3 sm:gap-x-[3vw] md:gap-x-[2vw]">
+        <ul className="mt-[4vh] grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-[3vw] lg:grid-cols-4 lg:gap-x-[2vw]">
           {TEAM.map((member, index) => (
             <TeamCard key={member.src} member={member} onOpen={() => setOpenIndex(index)} />
           ))}

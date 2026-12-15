@@ -202,13 +202,6 @@ export function FeatureStack() {
 
         {/* Pinned headline, bottom-left above the fixed brand bar; on upright phones, top-left above the deck. */}
         <div className="absolute bottom-28 left-6 md:left-12 phone:bottom-auto phone:top-[4.5rem]">
-          <span className="mb-3 inline-flex items-center gap-[0.4em] rounded-full border border-flow-line-2 bg-flow-ink/55 px-3 pb-0.5 pt-px text-xl font-medium tracking-tight text-flow-muted backdrop-blur-sm md:text-3xl">
-            <span
-              aria-hidden
-              className="size-[0.3em] rounded-full bg-flow-amber shadow-[0_0_0_0.18em_rgb(203_163_74/0.16),0_0_0.7em_rgb(203_163_74/0.7)]"
-            />
-            Engineering
-          </span>
           <h2 className="font-syne text-[clamp(3.25rem,7.4vw,9rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-flow-chalk [text-shadow:0_0_28px_rgb(7_9_21/0.92),0_2px_10px_rgb(7_9_21/0.7)]">
             Root<span className="text-flow-gold">Flow</span>
           </h2>

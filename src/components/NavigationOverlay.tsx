@@ -1,14 +1,14 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { useEffect, useRef } from 'react'
-import { EMAIL, SOCIALS } from './contact'
+import { EMAIL, PHONE, SOCIALS, phoneHref } from './contact'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-// Same targets as the navbar's links (About → the team, as there). On phones this menu is the only navigation.
+// Same targets as the navbar's links. On phones this menu is the only navigation.
 const LINKS = [
   { label: 'Work', href: '#work' },
   { label: 'Capabilities', href: '#capabilities' },
-  { label: 'About', href: '#team' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -170,30 +170,33 @@ export function NavigationOverlay({ onClose }: NavigationOverlayProps) {
           </motion.a>
         ))}
 
-        <motion.div
-          variants={tileVariants}
-          className={`${TILE} flex flex-col gap-3 p-6 md:col-span-2 md:px-10 md:py-8`}
-        >
-          <span className="text-xs uppercase tracking-spaced text-paper/40">Social</span>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            {SOCIALS.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hit-area text-paper/70 transition-colors hover:text-paper"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+        {/* Only once contact.ts has real profile URLs; until then the Contact tile takes its width. */}
+        {SOCIALS.length > 0 && (
+          <motion.div
+            variants={tileVariants}
+            className={`${TILE} flex flex-col gap-3 p-6 md:col-span-2 md:px-10 md:py-8`}
+          >
+            <span className="text-xs uppercase tracking-spaced text-paper/40">Social</span>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hit-area text-paper/70 transition-colors hover:text-paper"
+                  >
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
 
         <motion.div
           variants={tileVariants}
-          className={`${TILE} flex flex-col gap-3 p-6 md:col-span-2 md:px-10 md:py-8`}
+          className={`${TILE} flex flex-col gap-3 p-6 md:px-10 md:py-8 ${SOCIALS.length > 0 ? 'md:col-span-2' : 'md:col-span-4'}`}
         >
           <span className="text-xs uppercase tracking-spaced text-paper/40">Contact</span>
           <a
@@ -202,6 +205,14 @@ export function NavigationOverlay({ onClose }: NavigationOverlayProps) {
           >
             {EMAIL}
           </a>
+          {PHONE && (
+            <a
+              href={phoneHref(PHONE)}
+              className="hit-area w-fit text-sm text-paper/70 transition-colors hover:text-paper"
+            >
+              {PHONE}
+            </a>
+          )}
         </motion.div>
 
         <motion.div

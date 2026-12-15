@@ -1,20 +1,30 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
-import { EMAIL, SOCIALS } from './contact'
+import { EMAIL, PHONE, SOCIALS, phoneHref } from './contact'
 import { EDGE_BAND, FLOW_BG, edgeFade, flowGrid } from './flowField'
 import { KineticText } from './KineticText'
+import { RootLabsLogo } from './RootLabsLogo'
 import { steppedClip } from './steppedClip'
 
 // Closing call to action, and the target of the nav's Contact links. Dark, on the same 77vw column (88vw on phones)
 // and centred grid line as About and Team. The headline answers About's "make the hard stuff easy" and fills the left
 // half; the pitch hangs off the grid line beside it. Below, one full-width stepped slab is the action: on hover or
 // keyboard focus it fills pixel by pixel from where the pointer came in, a signal-lavender front settling to paper,
-// and its label turns ink cell by cell. A slim row underneath carries the address (with a copy button), socials and
-// the copyright, so the page ends here.
+// and its label turns ink cell by cell. The site's footer closes it: the brand mark and links to each section, then
+// the address (with a copy button), any other contact details set in contact.ts, and the copyright.
 
 const PROJECT_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('New project')}`
 const EASE = [0.22, 1, 0.36, 1] as const
+
+// The page's sections, top to bottom.
+const SITE_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Team', href: '#team' },
+  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Work', href: '#work' },
+  { label: 'Contact', href: '#contact' },
+]
 
 // RootFlow's pinned stage sits directly above, so its field carries on over this section's top edge and fades out
 // into the ink (flowField's edge band). The grid's lines are shifted by one viewport, the stage's height, so they
@@ -64,26 +74,55 @@ export function ContactSection() {
 
       {/* Small type, full-size touch targets: every link and the copy button take taps over 44px (hit-area). The
           stacked rows on phones are spaced so those enlarged targets don't overlap. */}
-      <div className="relative mx-auto flex w-[88vw] flex-col gap-6 pb-8 text-sm text-paper/55 md:w-[77vw] md:flex-row md:items-center md:justify-between md:gap-4 md:pb-10">
-        <div className="flex w-fit items-center gap-3 bg-ink pr-3">
-          <a href={`mailto:${EMAIL}`} className="hit-area text-paper/80 transition-colors hover:text-paper">
-            {EMAIL}
+      <footer className="relative mx-auto flex w-[88vw] flex-col gap-6 border-t border-line pt-8 pb-8 text-sm text-paper/55 md:w-[77vw] md:pb-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4">
+          <a href="#top" className="hit-area flex w-fit items-center gap-3 bg-ink pr-3 text-paper">
+            <RootLabsLogo className="size-6" />
+            <span className="text-base font-semibold tracking-tight">Root Labs Studio</span>
           </a>
-          <CopyEmailButton />
+          <nav aria-label="Footer" className="w-fit bg-ink md:pl-3">
+            <ul className="flex flex-wrap gap-x-6 gap-y-4">
+              {SITE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="hit-area transition-colors hover:text-paper">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div className="flex w-fit flex-wrap items-center gap-x-6 gap-y-3 bg-ink md:pl-3">
-          <ul className="flex gap-5">
-            {SOCIALS.map((social) => (
-              <li key={social.label}>
-                <a href={social.href} target="_blank" rel="noreferrer" className="hit-area transition-colors hover:text-paper">
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span>© {new Date().getFullYear()} Root Labs Studio</span>
+
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-4">
+          <div className="flex w-fit flex-wrap items-center gap-x-6 gap-y-4 bg-ink pr-3">
+            <div className="flex items-center gap-3">
+              <a href={`mailto:${EMAIL}`} className="hit-area text-paper/80 transition-colors hover:text-paper">
+                {EMAIL}
+              </a>
+              <CopyEmailButton />
+            </div>
+            {PHONE && (
+              <a href={phoneHref(PHONE)} className="hit-area text-paper/80 transition-colors hover:text-paper">
+                {PHONE}
+              </a>
+            )}
+          </div>
+          <div className="flex w-fit flex-wrap items-center gap-x-6 gap-y-3 bg-ink md:pl-3">
+            {SOCIALS.length > 0 && (
+              <ul className="flex gap-5">
+                {SOCIALS.map((social) => (
+                  <li key={social.label}>
+                    <a href={social.href} target="_blank" rel="noreferrer" className="hit-area transition-colors hover:text-paper">
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <span>© {new Date().getFullYear()} Root Labs Studio</span>
+          </div>
         </div>
-      </div>
+      </footer>
     </section>
   )
 }
