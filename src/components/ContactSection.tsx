@@ -16,12 +16,13 @@ import { Wordmark } from './Wordmark'
 
 const PROJECT_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('New project')}`
 
-// The footer's links: the studio, then its projects (Square Share's case study, RootFlow's stage).
+// The footer's links: the studio, its projects, then our own two products' case studies.
 const FOOTER_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Team', href: '#team' },
-  { label: 'Square Share', href: '#squareshare' },
+  { label: 'Projects', href: '#projects' },
   { label: 'RootFlow', href: '#work' },
+  { label: 'Square Share', href: '#squareshare' },
 ]
 const EASE = [0.22, 1, 0.36, 1] as const
 

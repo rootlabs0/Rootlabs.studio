@@ -2,27 +2,18 @@ import { ArrowRight } from 'lucide-react'
 import { BRAND } from './contact'
 import { TEAM } from './team'
 
-// About us: who the studio is, after About's statement and before Meet the team, and the target of the nav's About
-// links. Dark, on the same 77vw column (88vw on phones) and centred grid line as Team and Contact: the heading fills
-// the left half and the intro hangs off the grid line beside it; below, what the studio builds and who is on the
-// team, one half each.
+// About us: who the studio is, in plain words, after About's statement and before Meet the team, and the target of
+// the nav's About links. Dark, on the same 77vw column (88vw on phones) and centred grid line as Team and Contact: the
+// heading fills the left half and the intro hangs off the grid line beside it; below, what the studio does and who is
+// on the team, one half each.
 //
-// Every line is something the page already says (the hero's lead, the capabilities statement, Square Share's and
-// RootFlow's own copy, the team cards), so this section makes no claims of its own. Change the source copy first.
+// Facts only from the owner's brief (Adrian, Dec 2026) and the team data: no numbers, years or claims of our own.
 
 const LABEL = 'text-xs uppercase tracking-spaced text-paper/45'
 
-const PROJECTS = [
-  {
-    name: 'Square Share',
-    href: '#squareshare',
-    body: 'Start taking payments anywhere people find you. Run it all from one dashboard.',
-  },
-  {
-    name: 'RootFlow',
-    href: '#work',
-    body: 'Our systems studio. It takes over the office routine: back office, monitoring, integrations and reporting.',
-  },
+const SERVICES = [
+  { name: 'Websites', body: 'Custom frontend and backend for businesses.' },
+  { name: 'AI automations', body: 'Chatbots, voice bots and AI assistants, through RootFlow.' },
 ]
 
 export function AboutUsSection() {
@@ -43,34 +34,34 @@ export function AboutUsSection() {
               About us
             </span>
             <h2 className="mt-3 max-w-[12em] text-[clamp(2rem,4.2vw,4.5rem)] font-semibold leading-[0.95] tracking-tight">
-              Design, engineering and motion, rooted in craft.
+              We build websites for businesses.
             </h2>
           </div>
 
           <p className="max-w-[34ch] bg-ink py-1 text-[clamp(1.0625rem,1.35vw,1.3125rem)] leading-snug text-paper/60 md:mb-[0.6vw] md:bg-transparent md:pl-[2vw]">
-            {BRAND} exists to make the hard stuff easy. We modernize your digital operations in one place: AI
-            automations, modular infrastructure and a network of innovators who actually get it.
+            {BRAND} builds each one with a custom frontend and backend. We’re four teenage founders, and we do this
+            after school. We also run two products of our own: RootFlow and Square Share.
           </p>
         </div>
 
         <div className="mt-[clamp(2.5rem,8vh,5.5rem)] grid gap-10 md:grid-cols-2 md:gap-0">
           <div className="border-t border-line bg-ink pt-6 md:pr-[2vw]">
-            <h3 className={LABEL}>What we build</h3>
-            <ul className="mt-5 space-y-5">
-              {PROJECTS.map((project) => (
-                <li key={project.name}>
-                  <a href={project.href} className="group inline-flex items-center gap-2 text-lg font-semibold tracking-tight md:text-xl">
-                    {project.name}
-                    <ArrowRight
-                      aria-hidden
-                      className="size-4 text-paper/50 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-paper"
-                      strokeWidth={1.75}
-                    />
-                  </a>
-                  <p className="mt-1 max-w-[44ch] text-[15px] leading-relaxed text-paper/60">{project.body}</p>
+            <h3 className={LABEL}>What we do</h3>
+            <ul className="mt-5 space-y-4">
+              {SERVICES.map((service) => (
+                <li key={service.name}>
+                  <span className="text-lg font-semibold tracking-tight md:text-xl">{service.name}</span>
+                  <p className="mt-1 max-w-[44ch] text-[15px] leading-relaxed text-paper/60">{service.body}</p>
                 </li>
               ))}
             </ul>
+            <a
+              href="#projects"
+              className="group mt-6 inline-flex items-center gap-2 text-sm text-paper/60 transition-colors hover:text-paper"
+            >
+              See our projects
+              <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.75} />
+            </a>
           </div>
 
           <div className="border-t border-line bg-ink pt-6 md:bg-transparent md:pl-[2vw]">

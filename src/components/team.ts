@@ -2,9 +2,10 @@ import type { CSSProperties } from 'react'
 
 // The team, shared by the Meet the team cards (TeamSection) and the profiles they open (TeamProfiles).
 //
-// TODO(content): bio, experience, focus and socials below are placeholders written from each role. Replace them
-// with the real CVs and profile URLs before launch; the "Previous role" rows and bare social domains are
-// deliberately conspicuous so they can't ship by accident.
+// TODO(content): bio, experience and focus below are placeholders written from each role. Replace them with the real
+// CVs before launch; the "Previous role" rows are deliberately conspicuous so they can't ship by accident.
+// TODO(content): socials are empty until each member's real profile URLs are known (they pointed at the bare
+// linkedin.com / instagram.com home pages). Add them as { label: 'LinkedIn', href: 'https://…' }.
 
 export type Experience = {
   period: string
@@ -58,10 +59,7 @@ export const TEAM: Member[] = [
       { period: 'Before', role: 'Previous role', org: 'Company name' },
     ],
     focus: ['Strategy', 'Partnerships', 'Product scoping', 'Operations'],
-    socials: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
-    ],
+    socials: [],
   },
   {
     name: 'Viktor',
@@ -78,10 +76,7 @@ export const TEAM: Member[] = [
       { period: 'Before', role: 'Previous role', org: 'Company name' },
     ],
     focus: ['Brand', 'Positioning', 'Content', 'Growth'],
-    socials: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
-    ],
+    socials: [],
   },
   {
     name: 'David',
@@ -99,18 +94,16 @@ export const TEAM: Member[] = [
       { period: 'Before', role: 'Previous role', org: 'Company name' },
     ],
     focus: ['Architecture', 'Full-stack', 'Infrastructure', 'Security'],
-    socials: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
-    ],
+    socials: [],
   },
   {
-    // TODO(content): role, title, bio, experience, focus, socials and a cut-out photo on the shared 1587 × 2245
-    // canvas. Nothing is known yet beyond his name, so they are left empty (the profile hides empty rows) and his
+    // TODO(content): role, bio, experience, focus, socials and a cut-out photo on the shared 1587 × 2245 canvas.
+    // Nothing is known yet beyond his name, so they are left empty (the profile hides empty rows) and his
     // illustrated avatar stands in for the photo, placed so his head lines up with the others'.
     name: 'Štěpán',
     role: '',
-    title: '',
+    // TODO(guess): "Co-founder", from the brief's "four teenage founders". Adrian to confirm, and add his role.
+    title: 'Co-founder',
     handle: 'nepik',
     src: `${import.meta.env.BASE_URL}Nepik_avatar.png`,
     avatar: `${import.meta.env.BASE_URL}Nepik_avatar.png`,

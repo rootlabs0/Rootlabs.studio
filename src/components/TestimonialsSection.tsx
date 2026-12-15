@@ -3,12 +3,15 @@ import { TESTIMONIALS } from './testimonials'
 // Client references, after Meet the team. Dark, on the same 77vw column (88vw on phones) and centred grid line as
 // About us, Team and Contact: a short heading, then the quotes two by two, one per half of the column.
 //
-// Only references with a quote are shown, and the whole section is left out until there is at least one, so the
-// placeholders in testimonials.ts can never reach the page.
+// A production build shows only references with a quote, and leaves the whole section out until there is at least
+// one, so the placeholders in testimonials.ts can never reach the live site. Every other build (npm run dev,
+// npm run build:preview) also shows the clients still waiting on a quote, each visibly labelled as a placeholder, so
+// the section can be reviewed before the real quotes are in.
+const SHOW_PLACEHOLDERS = import.meta.env.MODE !== 'production'
 
 export function TestimonialsSection() {
-  const quotes = TESTIMONIALS.filter((t) => t.quote.trim())
-  if (quotes.length === 0) return null
+  const shown = TESTIMONIALS.filter((t) => SHOW_PLACEHOLDERS || t.quote.trim())
+  if (shown.length === 0) return null
 
   return (
     <section
@@ -30,12 +33,22 @@ export function TestimonialsSection() {
         </div>
 
         <ul className="mt-[clamp(2rem,6vh,4.5rem)] grid gap-10 md:grid-cols-2 md:gap-x-0 md:gap-y-12">
-          {quotes.map((t) => (
+          {shown.map((t) => (
             <li key={t.client} className="border-t border-line bg-ink pt-6 md:odd:pr-[2vw] md:even:bg-transparent md:even:pl-[2vw]">
               <figure>
-                <blockquote className="text-[clamp(1.125rem,1.6vw,1.625rem)] leading-snug tracking-tight text-paper/90">
-                  “{t.quote}”
-                </blockquote>
+                {t.quote.trim() ? (
+                  <blockquote className="text-[clamp(1.125rem,1.6vw,1.625rem)] leading-snug tracking-tight text-paper/90">
+                    “{t.quote}”
+                  </blockquote>
+                ) : (
+                  // Preview builds only: marked as a placeholder on the page, never passed off as a quote.
+                  <p className="text-[clamp(1.125rem,1.6vw,1.625rem)] leading-snug tracking-tight text-paper/40 italic">
+                    <span className="mb-3 block w-fit rounded-full border border-dashed border-paper/30 px-2.5 py-0.5 text-[11px] not-italic uppercase tracking-spaced-sm text-paper/50">
+                      Placeholder · not shown on the live site
+                    </span>
+                    Quote from {t.client} still to come.
+                  </p>
+                )}
                 <figcaption className="mt-5 text-sm text-paper/50">
                   {t.person && <span className="text-paper">{t.person} · </span>}
                   {[t.role, t.client].filter(Boolean).join(' · ')}

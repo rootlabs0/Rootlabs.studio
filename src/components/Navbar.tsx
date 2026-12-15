@@ -2,7 +2,7 @@ import { MenuToggle } from './NavigationOverlay'
 import { Wordmark } from './Wordmark'
 
 const LINKS = [
-  { label: 'Work', href: '#work' },
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]

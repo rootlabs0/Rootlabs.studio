@@ -10,6 +10,7 @@ import { FeaturesSection } from './components/FeaturesSection'
 import { Navbar } from './components/Navbar'
 import { SquareShareSection } from './components/SquareShareSection'
 import { NavigationOverlay } from './components/NavigationOverlay'
+import { ProjectsSection } from './components/ProjectsSection'
 import { RedStatement } from './components/RedStatement'
 import { ScrollProgression } from './components/ScrollProgression'
 import { SmoothScroll } from './components/SmoothScroll'
@@ -33,7 +34,7 @@ const heroLineEntrance = (delay: number) =>
 // Headline pieces: one line on wide screens, wrapping between the pieces on narrow ones.
 const HERO_LINES = ['We build', 'what grows.'] as const
 const HERO_LEAD = 'Design, engineering and motion, rooted in craft.'
-const HERO_BADGE = { label: 'Meet RootFlow, our systems studio', href: '#work' }
+const HERO_BADGE = { label: 'Meet RootFlow: AI automation for businesses', href: '#work' }
 
 const heroFadeIn = (delay: number) =>
   ({
@@ -132,6 +133,9 @@ function App() {
         <TestimonialsSection />
 
         <FeaturesSection />
+
+        {/* Every project in one line each; the case studies below go deeper on our own two. */}
+        <ProjectsSection />
 
         {/* Square Share (the studio's SaaS) leads; Bridge carries its light panel down into RootFlow's stage. */}
         <SquareShareSection />

@@ -6,16 +6,17 @@ const EASE = [0.22, 1, 0.36, 1] as const
 
 // Same targets as the navbar's links. On phones this menu is the only navigation.
 const LINKS = [
-  { label: 'Work', href: '#work' },
+  { label: 'Work', href: '#projects' },
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
-// The studio's projects, each on its section of the page.
+// The projects overview, then our own two products' case studies.
 const PROJECTS = [
-  { label: 'Square Share', href: '#squareshare' },
+  { label: 'All projects', href: '#projects' },
   { label: 'RootFlow', href: '#work' },
+  { label: 'Square Share', href: '#squareshare' },
 ]
 
 type MenuToggleProps = {
