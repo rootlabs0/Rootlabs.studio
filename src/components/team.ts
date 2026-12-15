@@ -2,9 +2,12 @@ import type { CSSProperties } from 'react'
 
 // The team, shared by the Meet the team cards (TeamSection) and the profiles they open (TeamProfiles).
 //
-// TODO(content): bio, experience, focus and socials below are placeholders written from each role. Replace them
-// with the real CVs and profile URLs before launch; the "Previous role" rows and bare social domains are
-// deliberately conspicuous so they can't ship by accident.
+// TODO(content): bio, experience and focus below are placeholders written from each role. Replace them with the real
+// CVs before launch; the "Previous role" rows are deliberately conspicuous so they can't ship by accident.
+// TODO(contact): socials are empty until each member's real profile URLs are known (they pointed at the bare
+// linkedin.com / instagram.com home pages). Add them as { label: 'LinkedIn', href: 'https://…' }.
+// TODO(content): Štěpán's role, title, bio, focus and cut-out portrait aren't in the repo yet; his entry only says
+// what is known (his name, the Nepik handle, his avatar) and uses the neutral team-placeholder.svg for the portrait.
 
 export type Experience = {
   period: string
@@ -58,10 +61,7 @@ export const TEAM: Member[] = [
       { period: 'Before', role: 'Previous role', org: 'Company name' },
     ],
     focus: ['Strategy', 'Partnerships', 'Product scoping', 'Operations'],
-    socials: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
-    ],
+    socials: [],
   },
   {
     name: 'Viktor',
@@ -78,10 +78,7 @@ export const TEAM: Member[] = [
       { period: 'Before', role: 'Previous role', org: 'Company name' },
     ],
     focus: ['Brand', 'Positioning', 'Content', 'Growth'],
-    socials: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
-    ],
+    socials: [],
   },
   {
     name: 'David',
@@ -99,10 +96,24 @@ export const TEAM: Member[] = [
       { period: 'Before', role: 'Previous role', org: 'Company name' },
     ],
     focus: ['Architecture', 'Full-stack', 'Infrastructure', 'Security'],
-    socials: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
-    ],
+    socials: [],
+  },
+  {
+    name: 'Štěpán',
+    // TODO(content): Štěpán's role and title.
+    role: 'Team',
+    title: 'Root Labs Studio',
+    handle: 'nepik',
+    // TODO(content): swap for his cut-out portrait (same 1587 × 2245 canvas), then set centre / baseline from it.
+    src: `${import.meta.env.BASE_URL}team-placeholder.svg`,
+    avatar: `${import.meta.env.BASE_URL}Nepik_avatar.png`,
+    centre: 0.5,
+    baseline: 0.75,
+    // TODO(content): Štěpán's bio, experience and focus.
+    bio: 'Part of the Root Labs team. Full profile coming soon.',
+    experience: [{ period: 'Now', role: 'Team', org: 'Root Labs Studio' }],
+    focus: [],
+    socials: [],
   },
 ]
 

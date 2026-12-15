@@ -31,8 +31,16 @@ function BreathingWord({ word, index, gap }: { word: string; index: number; gap:
   )
 }
 
+// What Root Labs is, in plain words. Only what the rest of the site already says: the hero's design, engineering and
+// motion, Square Share ("A Rootlabs company"), RootFlow's back office, monitoring and integrations, and the contact
+// section's offer of a plan.
+const ABOUT_COPY = [
+  'Root Labs is a studio for design, engineering and motion. We take the hard, messy parts of running a business online and make them simple to use.',
+  'We build products of our own, like Square Share, and through RootFlow we connect back offices, monitoring and the tools a company already uses. Tell us where you’re stuck and we’ll come back with a plan.',
+]
+
 // Dark editorial section after the purple statement: a single centred grid line continues in the hero's line tone, an
-// About pill and a three-line statement sit on the first grid line.
+// About pill and a three-line statement sit on the first grid line, with a short plain-words introduction under it.
 export function AboutSection() {
   const ref = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion() ?? false
@@ -48,14 +56,19 @@ export function AboutSection() {
   })
 
   return (
-    <section ref={ref} data-snap="start" className="relative z-20 min-h-svh overflow-hidden bg-ink text-paper">
+    <section
+      ref={ref}
+      id="about"
+      data-snap="start"
+      className="relative z-20 min-h-svh overflow-hidden bg-ink pb-[12vh] text-paper"
+    >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-y-0 left-1/2 w-px" style={{ backgroundColor: LINE_ON_INK }} />
       </div>
 
       {/* Ink backing so the grid lines break around the text block, as in an editorial layout. */}
       <motion.div
-        className="relative ml-[11.5vw] mt-[33vh] w-fit origin-left bg-ink py-4 pr-6 will-change-transform"
+        className="relative ml-[11.5vw] mt-[33vh] w-fit md:mt-[22vh] origin-left bg-ink py-4 pr-6 will-change-transform"
         style={{ y: statementY, scale: statementScale }}
       >
         <span className="inline-block rounded-full border border-paper px-3 py-0.5 text-xs font-medium uppercase tracking-spaced-sm">
@@ -74,6 +87,11 @@ export function AboutSection() {
             </span>
           ))}
         </h2>
+        <div className="mt-[clamp(1.5rem,5vh,3rem)] max-w-[34rem] space-y-4 text-[clamp(1.0625rem,1.35vw,1.3125rem)] leading-snug text-paper/60">
+          {ABOUT_COPY.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </motion.div>
 
     </section>
