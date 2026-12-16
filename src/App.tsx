@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { AboutSection } from './components/AboutSection'
+import { AboutUsSection } from './components/AboutUsSection'
 import { BridgeSection } from './components/BridgeSection'
 import { ContactSection } from './components/ContactSection'
 import { FeatureStack } from './components/FeatureStack'
@@ -9,10 +10,12 @@ import { FeaturesSection } from './components/FeaturesSection'
 import { Navbar } from './components/Navbar'
 import { SquareShareSection } from './components/SquareShareSection'
 import { NavigationOverlay } from './components/NavigationOverlay'
+import { ProjectsSection } from './components/ProjectsSection'
 import { RedStatement } from './components/RedStatement'
 import { ScrollProgression } from './components/ScrollProgression'
 import { SmoothScroll } from './components/SmoothScroll'
 import { TeamSection } from './components/TeamSection'
+import { TestimonialsSection } from './components/TestimonialsSection'
 import { TechText } from './components/TechText'
 import { VoxelSea, type ReflectedLine } from './components/VoxelSea'
 
@@ -31,8 +34,7 @@ const heroLineEntrance = (delay: number) =>
 // Headline pieces: one line on wide screens, wrapping between the pieces on narrow ones.
 const HERO_LINES = ['We build', 'what grows.'] as const
 const HERO_LEAD = 'Design, engineering and motion, rooted in craft.'
-const HERO_BADGE = { label: 'Meet RootFlow, our systems studio', href: '#work' }
-const HERO_CAPTION = 'Scroll to see how we work'
+const HERO_BADGE = { label: 'Meet RootFlow: AI automation for businesses', href: '#work' }
 
 const heroFadeIn = (delay: number) =>
   ({
@@ -62,7 +64,7 @@ function Hero() {
   return (
     // svh, not dvh: a fixed height that doesn't change as a phone's toolbar collapses mid-scroll, so the page below
     // never jumps and the sea never has to re-lay itself out.
-    <section ref={sectionRef} className="bg-hero-sky relative h-svh overflow-hidden">
+    <section id="top" ref={sectionRef} className="bg-hero-sky relative h-svh overflow-hidden">
       <VoxelSea lines={reflectedLines} exit={heroScroll} className="absolute inset-0" />
 
       {/* One column from the top edge down to the headline's baseline line (56% / 54.5% up from the bottom). The
@@ -99,12 +101,6 @@ function Hero() {
           </motion.span>
         </h1>
       </div>
-
-      <p className="absolute bottom-6 left-6 z-10 text-sm text-paper/55 md:bottom-7 md:left-10 md:text-[15px]">
-        <motion.span className="block" {...heroFadeIn(0.6)}>
-          {HERO_CAPTION}
-        </motion.span>
-      </p>
     </section>
   )
 }
@@ -129,9 +125,17 @@ function App() {
 
         <AboutSection />
 
+        <AboutUsSection />
+
         <TeamSection />
 
+        {/* Renders nothing until testimonials.ts has a real quote in it. */}
+        <TestimonialsSection />
+
         <FeaturesSection />
+
+        {/* Every project in one line each; the case studies below go deeper on our own two. */}
+        <ProjectsSection />
 
         {/* Square Share (the studio's SaaS) leads; Bridge carries its light panel down into RootFlow's stage. */}
         <SquareShareSection />

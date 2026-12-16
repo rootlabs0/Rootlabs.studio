@@ -1,8 +1,9 @@
 import { MenuToggle } from './NavigationOverlay'
+import { Wordmark } from './Wordmark'
 
 const LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#team' },
+  { label: 'Work', href: '#projects' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -19,6 +20,11 @@ export function Navbar({ menuOpen, onMenuToggle }: NavbarProps) {
       <div aria-hidden className="absolute inset-0 bg-ink/50 backdrop-blur-md" />
 
       <div className="relative flex items-center justify-center px-6 py-5 md:px-12 md:py-6">
+        {/* Pinned to the left edge, so the links and the menu toggle stay centred. */}
+        <div className="absolute inset-y-0 left-6 flex items-center md:left-12">
+          <Wordmark className="text-[15px] text-paper md:text-base" />
+        </div>
+
         <div className="flex items-center gap-6 md:gap-10">
           <nav
             aria-label="Sections"

@@ -1,19 +1,29 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
-import { EMAIL, SOCIALS } from './contact'
+import { EMAIL, LEGAL_NAME, SOCIALS } from './contact'
 import { EDGE_BAND, FLOW_BG, edgeFade, flowGrid } from './flowField'
 import { KineticText } from './KineticText'
 import { steppedClip } from './steppedClip'
+import { Wordmark } from './Wordmark'
 
 // Closing call to action, and the target of the nav's Contact links. Dark, on the same 77vw column (88vw on phones)
 // and centred grid line as About and Team. The headline answers About's "make the hard stuff easy" and fills the left
 // half; the pitch hangs off the grid line beside it. Below, one full-width stepped slab is the action: on hover or
 // keyboard focus it fills pixel by pixel from where the pointer came in, a signal-lavender front settling to paper,
-// and its label turns ink cell by cell. A slim row underneath carries the address (with a copy button), socials and
-// the copyright, so the page ends here.
+// and its label turns ink cell by cell. A slim row underneath is the footer: the wordmark, the address (with a copy
+// button), links to the page's sections and projects, any socials, and the copyright, so the page ends here.
 
 const PROJECT_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('New project')}`
+
+// The footer's links: the studio, its projects, then our own two products' case studies.
+const FOOTER_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Team', href: '#team' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'RootFlow', href: '#work' },
+  { label: 'Square Share', href: '#squareshare' },
+]
 const EASE = [0.22, 1, 0.36, 1] as const
 
 // RootFlow's pinned stage sits directly above, so its field carries on over this section's top edge and fades out
@@ -65,23 +75,35 @@ export function ContactSection() {
       {/* Small type, full-size touch targets: every link and the copy button take taps over 44px (hit-area). The
           stacked rows on phones are spaced so those enlarged targets don't overlap. */}
       <div className="relative mx-auto flex w-[88vw] flex-col gap-6 pb-8 text-sm text-paper/55 md:w-[77vw] md:flex-row md:items-center md:justify-between md:gap-4 md:pb-10">
-        <div className="flex w-fit items-center gap-3 bg-ink pr-3">
-          <a href={`mailto:${EMAIL}`} className="hit-area text-paper/80 transition-colors hover:text-paper">
-            {EMAIL}
-          </a>
-          <CopyEmailButton />
+        <div className="flex w-fit flex-wrap items-center gap-x-6 gap-y-6 bg-ink pr-3">
+          <Wordmark className="text-base text-paper" />
+          <div className="flex items-center gap-3">
+            <a href={`mailto:${EMAIL}`} className="hit-area text-paper/80 transition-colors hover:text-paper">
+              {EMAIL}
+            </a>
+            <CopyEmailButton />
+          </div>
         </div>
-        <div className="flex w-fit flex-wrap items-center gap-x-6 gap-y-3 bg-ink md:pl-3">
-          <ul className="flex gap-5">
-            {SOCIALS.map((social) => (
-              <li key={social.label}>
-                <a href={social.href} target="_blank" rel="noreferrer" className="hit-area transition-colors hover:text-paper">
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span>© {new Date().getFullYear()} Root Labs Studio</span>
+        <div className="flex w-fit flex-wrap items-center gap-x-6 gap-y-6 bg-ink md:pl-3">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-5 gap-y-6">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hit-area transition-colors hover:text-paper">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <a href={social.href} target="_blank" rel="noreferrer" className="hit-area transition-colors hover:text-paper">
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <span>© {new Date().getFullYear()} {LEGAL_NAME}</span>
         </div>
       </div>
     </section>
